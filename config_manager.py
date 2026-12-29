@@ -40,10 +40,10 @@ class ConfigManager:
     def _create_default_config(self) -> None:
         """Crée un fichier de configuration par défaut"""
         self.config['app'] = {
-            'version': '1.1.0',
+            'version': '1.2.0',
             'name': 'IPTV to M3U Converter',
             'author': 'ZiadBoughdir',
-            'last_update': '2025-01-01'
+            'last_update': '2026-12-29'
         }
         
         self.config['cache'] = {
@@ -68,6 +68,11 @@ class ConfigManager:
         self.config['security'] = {
             'encrypt_passwords': 'False',
             'password_mask': '••••••••'
+        }
+
+        self.config['network'] = {
+            'user_agent': 'Dalvik/2.1.0 (Linux; U; Android 14; 22101320G Build/UKQ1.231003.002)',
+            'request_timeout': '15'
         }
     
     def get(self, section: str, key: str, default: Optional[Any] = None) -> Any:
@@ -200,6 +205,10 @@ class ConfigManager:
     def get_security_config(self) -> Dict[str, Any]:
         """Récupère la configuration de sécurité"""
         return self.get_section('security')
+
+    def get_network_config(self) -> Dict[str, Any]:
+        """Récupère la configuration réseau"""
+        return self.get_section('network')
 
 
 # Instance globale du gestionnaire de configuration

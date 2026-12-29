@@ -57,7 +57,7 @@ class TestConfigManager(unittest.TestCase):
     
     def test_config_get(self):
         """Test de la méthode get"""
-        self.assertEqual(self.config.get('app', 'version'), '1.1.0')
+        self.assertEqual(self.config.get('app', 'version'), '1.2.0')
         self.assertEqual(self.config.get('cache', 'enabled', False), True)
         self.assertEqual(self.config.get('cache', 'max_age_seconds', 0), 300)
         self.assertEqual(self.config.get('testing', 'max_concurrent_tests', 0), 10)
